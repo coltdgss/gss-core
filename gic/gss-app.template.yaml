@@ -1,0 +1,54 @@
+# GIC-1 · gss-app.yaml — GSS Integration Contract v1 (G-001 v2.0, 2026-12-11)
+# One file per app repo, at the repo root. Single source of truth for app identity.
+# G-001 reads it from GitHub to create the D-01 `app` record; gss_core codegen builds
+# ad unit constants and the allowed event list from it. Every field must serve a G-001 KPI.
+gic_version: 1
+app_code: A002            # A00x, assigned at GSS gate G0. G-001 primary key (app_id)
+slug: kodict
+name: "<store name>"      # target-market language, never Vietnamese
+archetype: A2             # A1..A6 per UI/UX framework, HL = Hushlings
+store_category: Education
+strategic: false          # true = AI never proposes "Stop" (e.g. Hushlings)
+package:
+  android: com.gsslabs.kodict
+  ios: com.gsslabs.kodict
+repo: a002-kodict             # app repo naming: a00x-<slug> (Owner 2026-12-11)
+firebase:
+  project_id: gsslabs-a002-kodict       # one Firebase project per app (G001-DEC-03)
+  ga4_property_id: "<number>"
+  bigquery_dataset: "analytics_<property_id>"
+  bigquery_export: daily                # must be ON before closed testing
+admob:
+  app_id_android: "ca-app-pub-XXXX~YYYY"
+  app_id_ios: null
+  firebase_linked: true                 # required for automatic ad_impression with value
+  impression_level_revenue: true
+  ad_units:                             # name rule: <A00x>_<format>_<placement>
+    - name: A002_banner_wordlist
+      format: banner                    # banner|interstitial|rewarded|rewarded_interstitial|app_open|native
+      placement: wordlist
+      scr_id: A002-SCR-005              # screen in the joryu spec (42_ad-placement-map)
+      ad_unit_id_android: "ca-app-pub-XXXX/ZZZZ"
+core_action: word_lookup                # value logged in gss_core_action{action}
+iap_skus: [remove_ads_lifetime]
+markets:
+  waves: [{wave: 1, countries: [US, GB, CA, AU]}]
+  vn_release_locked: true               # Vietnam = Won't until Owner lifts it
+  entries:                              # one row per country x store (G-001 D-75, screen S-20). Only the Owner changes state
+    - {country: US, store: play, state: open, opened: "2026-08-01", languages: [en], age_rating: "Everyone"}
+    - {country: GB, store: play, state: closed_test, opened: null, languages: [en], age_rating: "Everyone"}
+    - {country: CA, store: play, state: not_open, opened: null, languages: [en], age_rating: "Everyone"}
+    - {country: AU, store: play, state: not_open, opened: null, languages: [en], age_rating: "Everyone"}
+    - {country: VN, store: play, state: blocked, opened: null, languages: ["n/a"], age_rating: "n/a"}   # must stay blocked while vn_release_locked
+    # state: open | closed_test | not_open | blocked
+age_target: "13+"                       # under 13 → analytics_storage denied
+hypothesis:                             # written before release, locked after (D-02)
+  retention_d1: 0.35
+  retention_d7: 0.12
+  retention_d30: 0.04
+  ecpm_usd: 1.5
+  arpdau_usd: 0.01
+  revenue_d30_usd: 50
+  build_hours: 80
+cost_tag: a002                          # every invoice for this app carries it (GIC-8)
+owner: Owner
