@@ -1,0 +1,41 @@
+name: gic-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      manifest:
+        description: Path to the app's gss-app.yaml
+        type: string
+        default: gss-app.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  gic-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: YAML files parse
+        run: |
+          python - <<'PY'
+          import glob, sys, yaml
+          bad = 0
+          for f in sorted(glob.glob('gic/*.yaml')):
+              try:
+                  yaml.safe_load(open(f, encoding='utf-8'))
+                  print('ok ', f)
+              except Exception as e:
+                  bad += 1
+                  print('BAD', f, e)
+          sys.exit(1 if bad else 0)
+          PY
+      - name: GIC v1 check on the manifest template
+        run: python tools/gic_check.py gic/gss-app.template.yaml gic/events.yaml
