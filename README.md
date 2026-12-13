@@ -1,6 +1,6 @@
 # gss-core
 
-Shared core for every GSS Labs app.
+Shared core for every G-SS Labs app (G-SS CO.,LTD). The repository, package and folder names keep the `gss` code.
 
 | Folder | Content | Status |
 |---|---|---|
