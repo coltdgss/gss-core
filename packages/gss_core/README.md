@@ -45,5 +45,5 @@ import 'package:gss_core/ports.dart';
 
 ## Status
 
-0.1.0, first extraction. Unit tests still live in the A004 repo (they use Pagebloom fakes) and move
-here in a later change. A004 keeps using its own copy until it switches to this package.
+0.1.0, first extraction. `test/` holds the tests that need no app code (privacy policy, event
+catalogue, sticker drawing); tests that drive Pagebloom screens stay in the A004 repo. A004 keeps using its own copy until it switches to this package.
