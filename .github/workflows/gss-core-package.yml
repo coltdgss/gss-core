@@ -1,0 +1,23 @@
+name: gss-core-package
+on:
+  pull_request:
+    paths: ['packages/gss_core/**', 'gic/events.yaml', '.github/workflows/gss-core-package.yml']
+  push:
+    branches: [main]
+    paths: ['packages/gss_core/**', 'gic/events.yaml']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/gss_core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
