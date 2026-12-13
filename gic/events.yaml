@@ -26,9 +26,10 @@ app:  # logged by app code through gss_core.analytics typed helpers
   - {name: gss_paywall_view, params: {placement: str}, kpi: [iap_conversion]}
   - {name: level_start, params: {level_name: str}, kpi: [difficulty], scope: games}
   - {name: level_end, params: {level_name: str, success: bool}, kpi: [difficulty, churn_point], scope: games}
-user_properties:  # GA4 allows 25 per property; GIC uses 5
+user_properties:  # GA4 allows 25 per property; GIC uses 6
   - gss_app_code
   - gss_archetype
   - gss_age_band
   - gss_consent_state
   - gss_channel
+  - gss_ad_cohort  # holdout | ads; drawn once per install (ad-free holdout group)
